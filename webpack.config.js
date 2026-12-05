@@ -4,7 +4,6 @@ const WebpackFn = require('./webpack.fn');
 const HtmlWpPluginLists = WebpackFn.htmlWpPlugin();
 
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const FaviconsWebpackPlugin = require('favicons-webpack-plugin');
 
 module.exports = {
   mode: 'development',
@@ -44,6 +43,7 @@ module.exports = {
           {
             loader: 'sass-loader',
             options: {
+              implementation: require('sass'),
               sourceMap: true,
             },
           },
@@ -87,15 +87,6 @@ module.exports = {
   },
   plugins: [
     ...HtmlWpPluginLists,
-    new FaviconsWebpackPlugin({
-      logo: './src/assets/images/favicon.png',
-      prefix: 'assets/favicons/',
-      outputPath: '/assets/favicons/',
-      publicPath: './',
-      inject: (htmlPlugin) => {
-        return /\.(html)$/g.test(path.basename(htmlPlugin.options.filename));
-      },
-    }),
     new MiniCssExtractPlugin({
       filename: './assets/css/[name].css',
     }),
